@@ -569,5 +569,75 @@ fetch('/api/festivals')
       'Could not load festivals. Please try again.';
   });
   </script>
+  <script>
+(function() {
+  var choice = document.getElementById('festival-weather-choice');
+  var result = document.getElementById('festival-weather-result');
+
+  function checkFestivalWeather() {
+    var date = choice.value;
+
+    result.textContent = 'Checking Lagos weather...';
+
+    var url = 'https://api.open-meteo.com/v1/forecast'
+      + '?latitude=6.5244'
+      + '&longitude=3.3792'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      + '&timezone=Africa%2FLagos'
+      + '&forecast_days=16';
+
+    fetch(url)
+      .then(function(response) {
+        if (!response.ok) throw new Error('Weather unavailable');
+        return response.json();
+      })
+      .then(function(data) {
+        var index = data.daily.time.indexOf(date);
+
+        if (index === -1) {
+          result.textContent =
+            'Forecast not available yet for this festival date. Check again closer to the event.';
+          return;
+        }
+
+        var code = data.daily.weather_code[index];
+        var conditions = {
+          0: 'Clear sky',
+          1: 'Mainly clear',
+          2: 'Partly cloudy',
+          3: 'Cloudy',
+          45: 'Foggy',
+          48: 'Foggy',
+          51: 'Light drizzle',
+          53: 'Drizzle',
+          55: 'Heavy drizzle',
+          61: 'Light rain',
+          63: 'Moderate rain',
+          65: 'Heavy rain',
+          80: 'Rain showers',
+          81: 'Rain showers',
+          82: 'Heavy rain showers',
+          95: 'Thunderstorm'
+        };
+
+        result.innerHTML =
+          '<strong>' + (conditions[code] || 'Variable weather') + '</strong>' +
+          '<p>Highest: ' + data.daily.temperature_2m_max[index] + '°C</p>' +
+          '<p>Lowest: ' + data.daily.temperature_2m_min[index] + '°C</p>' +
+          '<p>Chance of rain: ' +
+          (data.daily.precipitation_probability_max[index] ?? 'Unavailable') +
+          '%</p>' +
+          '<small>Forecast for Lagos. Predictions can change.</small>';
+      })
+      .catch(function() {
+        result.textContent =
+          'Unable to load festival weather. Please try again.';
+      });
+  }
+
+  choice.addEventListener('change', checkFestivalWeather);
+  checkFestivalWeather();
+})();
+  </script>
 </body>
 </html>
