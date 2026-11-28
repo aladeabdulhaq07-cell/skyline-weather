@@ -492,5 +492,39 @@ footer a{color:inherit}
     aiChat.hidden = true;
   });
   </script>
+  <script>
+fetch('/api/festivals')
+  .then(function(response) {
+    if (!response.ok) throw new Error('Festival request failed');
+    return response.json();
+  })
+  .then(function(data) {
+    var list = document.getElementById('festival-list');
+
+    if (!data.upcoming || !data.upcoming.length) {
+      list.textContent = 'No upcoming festivals found.';
+      return;
+    }
+
+    list.innerHTML = data.upcoming.map(function(festival) {
+      var date = new Date(festival.gregorian_date + 'T12:00:00');
+      var readableDate = date.toLocaleDateString('en', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      return '<article style="padding:12px 0;border-bottom:1px solid var(--line)">' +
+        '<strong>' + festival.festival_name + '</strong><br>' +
+        '<span>' + readableDate + '</span><br>' +
+        '<small>' + festival.religion + '</small>' +
+        '</article>';
+    }).join('');
+  })
+  .catch(function() {
+    document.getElementById('festival-list').textContent =
+      'Could not load festivals. Please try again.';
+  });
+  </script>
 </body>
 </html>
