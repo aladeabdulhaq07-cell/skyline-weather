@@ -826,6 +826,18 @@ fetch('/api/festivals')
         message.textContent = error.message;
       });
   });
+ 
+  var googleButton = document.getElementById('google-button');
+
+  googleButton.addEventListener('click', function() {
+    var provider = new firebase.auth.GoogleAuthProvider();
+
+    auth.signInWithPopup(provider)
+      .catch(function(error) {
+        message.textContent = error.message;
+      });
+  });
+ 
 })();
 </script>
  
