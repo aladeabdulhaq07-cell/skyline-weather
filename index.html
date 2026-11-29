@@ -662,6 +662,22 @@ fetch('/api/festivals')
           (data.daily.precipitation_probability_max[index] ?? 'Unavailable') +
           '%</p>' +
           '<small>Forecast for Lagos. Predictions can change.</small>';
+               var rainChance = data.daily.precipitation_probability_max[index];
+        var maxTemp = data.daily.temperature_2m_max[index];
+        var festivalAlert = 'Weather conditions look generally calm. Keep checking the forecast.';
+
+        if ([95, 96, 99].includes(code)) {
+          festivalAlert = 'Thunderstorms expected. Follow local weather guidance.';
+        } else if ([65, 82].includes(code) || rainChance >= 70) {
+          festivalAlert = 'High chance of rain. Consider carrying an umbrella.';
+        } else if (maxTemp >= 35) {
+          festivalAlert = 'High temperatures expected. Stay hydrated and seek shade.';
+        }
+
+        result.insertAdjacentHTML(
+          'beforeend',
+          '<p><strong>Festival weather alert:</strong> ' + festivalAlert + '</p>'
+        );
       })
       .catch(function() {
         result.textContent =
