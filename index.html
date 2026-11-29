@@ -201,6 +201,21 @@ footer a{color:inherit}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
  
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAf2LSW4tiQCSXMc55mOqLUtjCg9-Tmvhk",
+  authDomain: "skyline-weather-bb92d.firebaseapp.com",
+  projectId: "skyline-weather-bb92d",
+  storageBucket: "skyline-weather-bb92d.firebasestorage.app",
+  messagingSenderId: "735490902134",
+  appId: "1:735490902134:web:cbbeb88f7bbd72f6c2b757",
+  measurementId: "G-SZK0ZYZPTN"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+</script>
+ 
 <div id="auth-screen">
   <h2>Welcome to Skyline Weather</h2>
   <p>Sign in or create an account to continue.</p>
