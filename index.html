@@ -368,6 +368,32 @@ footer a{color:inherit}
         +'<span><span class="lo">'+Math.round(D.temperature_2m_min[k])+'°</span> <span class="hi">'+Math.round(D.temperature_2m_max[k])+'°</span></span></div>';
     }
     h+='</div></section>';
+       var alertBox = $('weather-alert-message');
+    var alertText = '';
+    var storm = [95, 96, 99].includes(c.weather_code);
+    var heavyRain = false;
+    var highRainChance = false;
+
+    for (var a = start; a < start + 24 && a < H.time.length; a++) {
+      var code = H.weather_code[a];
+      var chance = H.precipitation_probability[a];
+
+      if ([95, 96, 99].includes(code)) storm = true;
+      if ([65, 82].includes(code)) heavyRain = true;
+      if (chance >= 70) highRainChance = true;
+    }
+
+    if (storm) {
+      alertText = 'Thunderstorm conditions detected in the forecast. Stay indoors when storms occur and follow official local guidance.';
+    } else if (heavyRain) {
+      alertText = 'Heavy rain is forecast within the next 24 hours. Plan ahead and take care.';
+    } else if (highRainChance) {
+      alertText = 'There is a high chance of rain within the next 24 hours. Consider carrying an umbrella.';
+    } else {
+      alertText = 'No significant weather alerts detected for the next 24 hours. Forecasts can change.';
+    }
+
+    alertBox.textContent = alertText;
     main.innerHTML=h;
   }
 
