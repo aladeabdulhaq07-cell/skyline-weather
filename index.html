@@ -837,7 +837,18 @@ fetch('/api/festivals')
         message.textContent = error.message;
       });
   });
- 
+  auth.onAuthStateChanged(function(user) {
+    var authScreen = document.getElementById('auth-screen');
+    var app = document.querySelector('.wrap');
+
+    if (user) {
+      authScreen.style.display = 'none';
+      app.style.display = 'flex';
+    } else {
+      authScreen.style.display = 'block';
+      app.style.display = 'none';
+    }
+  }); 
 })();
 </script>
  
