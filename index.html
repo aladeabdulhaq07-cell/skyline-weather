@@ -808,7 +808,7 @@ fetch('/api/festivals')
   form.addEventListener('submit', function(event) {
     event.preventDefault();
 
-    var email = document.getElementById('email').value;
+    var email = document.getElementById('email').value.trim();
     var password = document.getElementById('password').value;
 
     auth.signInWithEmailAndPassword(email, password)
@@ -818,7 +818,7 @@ fetch('/api/festivals')
   });
 
   signup.addEventListener('click', function() {
-    var email = document.getElementById('email').value;
+    var email = document.getElementById('email').value.trim();
     var password = document.getElementById('password').value;
 
     auth.createUserWithEmailAndPassword(email, password)
