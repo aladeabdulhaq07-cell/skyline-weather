@@ -695,5 +695,38 @@ fetch('/api/festivals')
   checkFestivalWeather();
 })();
   </script>
+ <script>
+(function() {
+  var festivals = [
+    { name: 'Aso-Oke Festival', date: '2026-12-04' },
+    { name: 'Lagos Biennial', date: '2026-12-04' },
+    { name: 'African Fashion Week', date: '2026-12-12' },
+    { name: 'Greater Lagos Countdown', date: '2026-12-31' }
+  ];
+
+  var box = document.getElementById('countdown-result');
+
+  function updateCountdown() {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    box.innerHTML = festivals.map(function(festival) {
+      var eventDate = new Date(festival.date + 'T00:00:00');
+      var days = Math.ceil((eventDate - today) / 86400000);
+
+      var message = days > 0
+        ? days + ' days remaining'
+        : days === 0
+          ? 'Happening today!'
+          : 'Event date has passed';
+
+      return '<p><strong>' + festival.name +
+        ':</strong> ' + message + '</p>';
+    }).join('');
+  }
+
+  updateCountdown();
+})();
+ </script>
 </body>
 </html>
