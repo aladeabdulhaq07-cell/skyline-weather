@@ -826,7 +826,8 @@ fetch('/api/festivals')
 
     auth.createUserWithEmailAndPassword(email, password)
       .catch(function(error) {
-        message.textContent = error.message;
+        var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+message.textContent = 'Email check: ' + (valid ? 'PASSED' : 'FAILED') + ' | Length: ' + email.length + ' | Firebase: ' + error.code;
       });
   });
  
